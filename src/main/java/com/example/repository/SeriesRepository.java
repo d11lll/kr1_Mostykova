@@ -30,7 +30,7 @@ public class SeriesRepository {
     }
 
     public List<Series> getAllSeries() {
-        initializeDatabase(); // ДОБАВИТЬ ЭТУ СТРОЧКУ
+        initializeDatabase();
         List<Series> seriesList = new ArrayList<>();
         String sql = "SELECT * FROM series ORDER BY id";
 
@@ -57,7 +57,7 @@ public class SeriesRepository {
     }
 
     public Series getSeriesById(int id) {
-        initializeDatabase(); // ДОБАВИТЬ ЭТУ СТРОЧКУ
+        initializeDatabase();
         String sql = "SELECT * FROM series WHERE id = ?";
 
         try (Connection connection = DbConnection.getConnection();
@@ -84,7 +84,7 @@ public class SeriesRepository {
     }
 
     public void addSeries(Series series) throws SQLException {
-        initializeDatabase(); // ДОБАВИТЬ ЭТУ СТРОЧКУ
+        initializeDatabase();
         String sql = "INSERT INTO series (title, genre, seasons, episodes, year, rating) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection connection = DbConnection.getConnection();
@@ -103,7 +103,7 @@ public class SeriesRepository {
     }
 
     public void updateSeries(Series series) throws SQLException {
-        initializeDatabase(); // ДОБАВИТЬ ЭТУ СТРОЧКУ
+        initializeDatabase();
         String sql = "UPDATE series SET title = ?, genre = ?, seasons = ?, episodes = ?, year = ?, rating = ? WHERE id = ?";
 
         try (Connection connection = DbConnection.getConnection();

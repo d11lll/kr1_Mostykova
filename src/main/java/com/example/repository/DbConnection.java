@@ -11,7 +11,6 @@ public class DbConnection {
 
     static {
         try {
-            // ЯВНО ЗАГРУЖАЕМ ДРАЙВЕР
             Class.forName("org.postgresql.Driver");
             System.out.println("PostgreSQL driver loaded successfully");
         } catch (ClassNotFoundException e) {
