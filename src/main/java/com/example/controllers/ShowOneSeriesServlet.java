@@ -16,6 +16,7 @@ public class ShowOneSeriesServlet extends HttpServlet {
 
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // Получаем параметр id из URL (например: showone?id=5)
         String idParam = request.getParameter("id");
 
         if (idParam == null || idParam.isEmpty()) {
@@ -25,6 +26,7 @@ public class ShowOneSeriesServlet extends HttpServlet {
 
         try {
             int id = Integer.parseInt(idParam);
+            // Ищем сериал по ID
             Series series = seriesService.getSeriesById(id);
 
             if (series == null) {
@@ -39,8 +41,11 @@ public class ShowOneSeriesServlet extends HttpServlet {
             out.println("<head><title>Редактирование</title></head>");
             out.println("<body>");
             out.println("<h1>Редактирование сериала</h1>");
+            // Форма отправляет данные на URL 'add' методом POST
             out.println("<form method='post' action='add'>");
+            // Скрытое поле с ID - нужно чтобы знать, какой сериал обновлять
             out.printf("<input type='hidden' name='id' value='%d'>", series.getId());
+            // Поля формы, заполненные данными из найденного сериала
             out.println("Название: <input type='text' name='title' value='" + series.getTitle() + "'><br>");
             out.println("Жанр: <input type='text' name='genre' value='" + series.getGenre() + "'><br>");
             out.println("Сезоны: <input type='number' name='seasons' value='" + series.getSeasons() + "'><br>");

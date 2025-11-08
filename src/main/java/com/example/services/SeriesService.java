@@ -33,4 +33,12 @@ public class SeriesService {
             throw new RuntimeException("Ошибка обновления сериала", e);
         }
     }
+
+    public void deleteSeries(int id) {
+        try {
+            seriesRepository.deleteSeries(id);
+        } catch (SQLException e) {
+            throw new RuntimeException("Ошибка удаления сериала", e);
+        }
+    }
 }

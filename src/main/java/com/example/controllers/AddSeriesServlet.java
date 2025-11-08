@@ -14,6 +14,7 @@ public class AddSeriesServlet extends HttpServlet {
 
     private SeriesService seriesService = new SeriesService();
 
+    // Показывает пустую форму для добавления
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
@@ -36,17 +37,22 @@ public class AddSeriesServlet extends HttpServlet {
         out.println("</body></html>");
     }
 
+    // Обрабатывает данные из формы (и для добавления, и для обновления)
     @Override
     public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // Пытаемся получить ID (если его нет - значит добавляем новый)
         String idParam = request.getParameter("id");
 
         try {
-            Series series = new Series();
+            Series series = new Series();// Создаём пустой объект
 
+            // Если ID передан - значит это редактирование существующего
             if (idParam != null && !idParam.isEmpty()) {
+                // Устанавливаем ID
                 series.setId(Integer.parseInt(idParam));
             }
 
+            // Заполняем объект данными из формы
             series.setTitle(request.getParameter("title"));
             series.setGenre(request.getParameter("genre"));
             series.setSeasons(Integer.parseInt(request.getParameter("seasons")));
@@ -54,12 +60,14 @@ public class AddSeriesServlet extends HttpServlet {
             series.setYear(Integer.parseInt(request.getParameter("year")));
             series.setRating(Double.parseDouble(request.getParameter("rating")));
 
+            // Определяем: добавляем новый или обновляем существующий
             if (series.getId() == 0) {
                 seriesService.addSeries(series);
             } else {
                 seriesService.updateSeries(series);
             }
 
+            // После успеха перенаправляем на список сериалов
             response.sendRedirect("show");
 
         } catch (Exception e) {
